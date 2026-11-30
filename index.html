@@ -1,10 +1,216 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10112b"><title>The Story of the Christmas Tree in My Life</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="responsive.css"></head><body>
-<div id="loading"><div class="loader-star">✦</div><p>Preparing a little Christmas story...</p></div>
-<div id="sky" aria-hidden="true"></div><main id="app">
-<section class="scene active" id="opening"><div class="opening-tree-glow"></div><div class="title-wrap"><p class="eyebrow">A LITTLE CHRISTMAS JOURNEY</p><h1 id="siteTitle">The Story of the<br>Christmas Tree in My Life</h1><p class="intro">Some stories begin with a tiny star.</p><button class="primary" id="start">START THE STORY <span>✦</span></button></div><div class="tree-silhouette" aria-hidden="true"></div></section>
-<section class="scene" id="friends"><div class="landscape"><div class="tree" id="tree"><div class="tree-star">✦</div><div class="tree-layer layer1"></div><div class="tree-layer layer2"></div><div class="tree-layer layer3"></div><div class="tree-trunk"></div><div class="ornaments"></div></div><div class="dogs" id="dogs"><img src="assets/dogs/dog-1.png" alt="Dog 1"><img src="assets/dogs/dog-2.png" alt="Dog 2"><img src="assets/dogs/dog-3.png" alt="Dog 3"><img src="assets/dogs/dog-4.png" alt="Dog 4"></div></div><div class="scene-caption"><p class="eyebrow">THE LITTLE FRIENDS</p><h2>A tree, a little magic, and four friends.</h2><button class="primary" id="begin">BEGIN <span>✦</span></button></div></section>
-<section class="scene story" id="story"><div class="tree-side" aria-hidden="true"><div class="mini-tree"><span>✦</span><i>✧</i><b>✦</b></div></div><article class="story-card"><span class="paw">✧ · ❀ · ✧</span><p class="eyebrow" id="storyNumber">STORY 1</p><h2 id="storyHeading"></h2><div class="message" id="storyMessage"></div><span class="paw bottom-paw">✧ · ❀ · ✧</span></article><nav class="nav"><button id="back">BACK</button><button id="next">NEXT <span>→</span></button></nav></section>
-<section class="scene ending" id="final"><div class="heart-stars" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div><div class="final-card"><p class="eyebrow">THE FINAL STAR</p><h2 id="finalHeading"></h2><div id="finalMessage" class="message"></div><p class="question">Would you like to continue this journey with me?</p><div class="choices"><button class="primary" id="yes">ไปต่อ ✦</button><button class="quiet" id="pause">ขออยู่ตรงนี้ก่อน</button></div></div></section>
-<section class="scene outro" id="yesEnding"><div class="bear" aria-hidden="true"><div class="bear-ear left"></div><div class="bear-ear right"></div><div class="bear-head"><span class="bear-eye left"></span><span class="bear-eye right"></span><span class="bear-muzzle"></span><span class="bear-heart">♥</span></div><div class="bear-body"></div></div><h2 id="acceptedMessage"></h2><button class="quiet restart">↺ Read the story again</button></section>
-<section class="scene outro pauseEnding" id="pauseEnding"><div class="gentle-stars">✦　✧　✦</div><div class="pause-text" id="waitingMessage"></div><button class="quiet restart">↺ Read the story again</button></section>
-</main><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="story-config.js"></script><script src="main.js"></script></body></html>
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d24">
+  <meta name="description" content="A little Christmas journey beneath a sky full of stars.">
+  <title>The Story of the Christmas Tree in My Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen" aria-live="polite">
+    <div class="loading-orbit"><span>✦</span></div>
+    <p>Preparing a little Christmas story</p>
+    <div class="loading-track"><i></i></div>
+  </div>
+
+  <canvas id="starCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow glow-one" aria-hidden="true"></div>
+  <div class="ambient-glow glow-two" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main id="experience">
+    <!-- SCENE 00: THE BEGINNING -->
+    <section class="scene scene-opening is-active" id="opening" aria-labelledby="siteTitle">
+      <div class="opening-orbit orbit-a" aria-hidden="true"></div>
+      <div class="opening-orbit orbit-b" aria-hidden="true"></div>
+      <div class="opening-constellation" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="opening-tree-light" aria-hidden="true"><span>✦</span></div>
+      <div class="opening-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span>A LITTLE CHRISTMAS JOURNEY<span class="eyebrow-line"></span></p>
+        <h1 id="siteTitle">The Story of the<br><em>Christmas Tree</em><br>in My Life</h1>
+        <p class="opening-subtitle" id="openingSubtitle">Some stories begin with a tiny star.</p>
+        <button class="button button-gold button-start" id="startButton" type="button">
+          <span>START THE STORY</span><b aria-hidden="true">✦</b>
+        </button>
+        <p class="scroll-hint">A STORY MADE OF LITTLE MOMENTS</p>
+      </div>
+      <div class="opening-horizon" aria-hidden="true"></div>
+    </section>
+
+    <!-- SCENE 01: THE LITTLE FRIENDS -->
+    <section class="scene scene-friends" id="friends" aria-label="The little friends">
+      <div class="friends-skyline" aria-hidden="true"></div>
+      <div class="friends-heading">
+        <p class="eyebrow">SCENE 01 · THE LITTLE FRIENDS</p>
+        <h2>A tree, a little magic,<br><em>and four friends.</em></h2>
+      </div>
+      <div class="tree-and-friends">
+        <div class="tree-platform" aria-hidden="true">
+          <div class="tree-halo"></div>
+          <div class="christmas-tree" id="christmasTree">
+            <div class="tree-topper"><span class="topper-star">✦</span><span class="star-ring"></span></div>
+            <div class="tree-sparkle-field" aria-hidden="true"></div>
+            <div class="tree-light-string light-string-a"></div><div class="tree-light-string light-string-b"></div><div class="tree-light-string light-string-c"></div>
+            <div class="tree-ribbon ribbon-a"></div><div class="tree-ribbon ribbon-b"></div>
+            <div class="tree-ornaments-extra" aria-hidden="true"><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i></div>
+            <div class="tree-star-rays"></div>
+            <div class="tree-branch branch-top"></div>
+            <div class="tree-branch branch-mid"></div>
+            <div class="tree-branch branch-low"></div>
+            <div class="tree-branch branch-base"></div>
+            <div class="tree-garland garland-one"></div>
+            <div class="tree-garland garland-two"></div>
+            <div class="tree-baubles">
+              <i class="bauble b1"></i><i class="bauble b2"></i><i class="bauble b3"></i>
+              <i class="bauble b4"></i><i class="bauble b5"></i><i class="bauble b6"></i>
+              <i class="bauble b7"></i><i class="bauble b8"></i><i class="bauble b9"></i>
+            </div>
+            <div class="tree-trunk"></div>
+          </div>
+          <div class="snow-ground"></div>
+          <div class="tree-gifts" aria-hidden="true"><span class="gift gift-a"><i></i></span><span class="gift gift-b"><i></i></span><span class="gift gift-c"><i></i></span><span class="gift gift-d"><i></i></span></div>
+          <div class="tree-floating-stars" aria-hidden="true">✦　✧　⋆　✦　✧　⋆　✦</div>
+        </div>
+        <div class="dog-line" id="dogLine">
+          <figure class="dog dog-one"><img src="assets/dogs/dog-1.png" alt="สุนัขตัวที่หนึ่ง" fetchpriority="high"><span class="dog-shadow"></span></figure>
+          <figure class="dog dog-two"><img src="assets/dogs/dog-2.png" alt="สุนัขตัวที่สอง" fetchpriority="high"><span class="dog-shadow"></span></figure>
+          <figure class="dog dog-three"><img src="assets/dogs/dog-3.png" alt="สุนัขตัวที่สาม" fetchpriority="high"><span class="dog-shadow"></span></figure>
+          <figure class="dog dog-four"><img src="assets/dogs/dog-4.png" alt="สุนัขตัวที่สี่" fetchpriority="high"><span class="dog-shadow"></span></figure>
+        </div>
+      </div>
+      <div class="friends-footer">
+        <span class="tiny-note">FOUR LITTLE GUARDIANS OF THIS CHRISTMAS</span>
+        <button class="button button-gold" id="beginButton" type="button"><span>BEGIN</span><b aria-hidden="true">✦</b></button>
+      </div>
+    </section>
+
+    <!-- STORY SCENES 1–4 share a stable story panel; each world has its own visual setting. -->
+    <section class="scene scene-story" id="storyScene" aria-label="Christmas story">
+      <div class="story-world world-memory is-world-active" id="worldMemory" aria-hidden="true">
+        <div class="memory-moon"></div>
+        <div class="memory-tree-mini">
+          <span class="mini-star">✦</span><i class="mini-layer ml1"></i><i class="mini-layer ml2"></i><i class="mini-layer ml3"></i>
+          <b class="mini-bauble mb1">✧</b><b class="mini-bauble mb2">✦</b><b class="mini-bauble mb3">✧</b><b class="mini-bauble mb4">✦</b>
+          <span class="paw-ornament">🐾</span><span class="bone-ornament">⌁</span>
+        </div>
+        <div class="memory-ribbon">A MEMORY TO KEEP</div>
+      </div>
+      <div class="story-world world-stars" id="worldStars" aria-hidden="true">
+        <div class="star-mist mist-a"></div><div class="star-mist mist-b"></div>
+        <svg class="constellation constellation-one" viewBox="0 0 300 220"><path d="M38 152 L91 73 L145 113 L206 35 L257 88"/><circle cx="38" cy="152" r="4"/><circle cx="91" cy="73" r="5"/><circle cx="145" cy="113" r="3"/><circle cx="206" cy="35" r="5"/><circle cx="257" cy="88" r="4"/></svg>
+        <svg class="constellation constellation-two" viewBox="0 0 240 180"><path d="M25 88 L88 30 L132 94 L211 55"/><circle cx="25" cy="88" r="3"/><circle cx="88" cy="30" r="4"/><circle cx="132" cy="94" r="3"/><circle cx="211" cy="55" r="4"/></svg>
+      </div>
+      <div class="story-world world-newyear" id="worldNewYear" aria-hidden="true">
+        <div class="horizon-glow"></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
+        <div class="year-number" id="yearNumber">2026</div>
+        <div class="year-sparkles">✦　✧　✦　✧　✦</div>
+        <div class="horizon-line"></div>
+      </div>
+      <div class="story-world world-road" id="worldRoad" aria-hidden="true">
+        <div class="road-sky-glow"></div>
+        <div class="hill hill-back"></div><div class="hill hill-front"></div>
+        <div class="road-path"></div>
+        <div class="road-lamp lamp-one"><i></i><b></b></div><div class="road-lamp lamp-two"><i></i><b></b></div><div class="road-lamp lamp-three"><i></i><b></b></div>
+        <div class="road-flower flower-one">✿</div><div class="road-flower flower-two">✿</div><div class="road-flower flower-three">✿</div>
+        <div class="road-destination">✦</div>
+      </div>
+
+      <div class="story-topbar">
+        <span class="brand-mark">✦ <span>CHRISTMAS LETTERS</span></span>
+        <span class="chapter-count" id="chapterCount">CHAPTER 01 / 05</span>
+      </div>
+      <div class="story-layout">
+        <div class="story-copy-wrap">
+          <p class="eyebrow" id="storyEyebrow">STORY 1 · THE FIRST MEMORY</p>
+          <div class="story-card" id="storyCard">
+            <span class="card-sparkle sparkle-a">✧</span><span class="card-sparkle sparkle-b">✦</span>
+            <p class="card-kicker">A LITTLE NOTE FROM ME</p>
+            <h2 id="storyHeading">The First Memory</h2>
+            <div class="story-divider"><span>✦</span></div>
+            <p class="story-message" id="storyMessage">เขียนข้อความของฉันตรงนี้</p>
+            <span class="card-footnote">WITH A LITTLE WARMTH <span>♡</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="story-navigation">
+        <button class="button button-ghost" id="backButton" type="button"><span>←</span> BACK</button>
+        <div class="story-progress" id="storyProgress" aria-label="Story progress"><i class="active"></i><i></i><i></i><i></i><i></i></div>
+        <button class="button button-gold" id="nextButton" type="button"><span id="nextLabel">NEXT</span><b aria-hidden="true">→</b></button>
+      </div>
+    </section>
+
+    <!-- SCENE 05: THE FINAL STAR -->
+    <section class="scene scene-final" id="finalScene" aria-label="The final star">
+      <div class="final-sky-glow"></div>
+      <div class="heart-constellation" aria-hidden="true">
+        <svg viewBox="0 0 520 420" role="presentation">
+          <path class="heart-lines" d="M260 354 C210 316 87 230 87 145 C87 82 166 49 222 104 C239 121 250 143 260 160 C270 143 281 121 298 104 C354 49 433 82 433 145 C433 230 310 316 260 354Z"/>
+          <g class="heart-points"><circle cx="87" cy="145" r="5"/><circle cx="145" cy="91" r="4"/><circle cx="222" cy="104" r="5"/><circle cx="260" cy="160" r="7"/><circle cx="298" cy="104" r="5"/><circle cx="375" cy="91" r="4"/><circle cx="433" cy="145" r="5"/><circle cx="390" cy="235" r="4"/><circle cx="260" cy="354" r="6"/><circle cx="130" cy="235" r="4"/></g>
+        </svg>
+      </div>
+      <div class="final-tree-star">✦</div>
+      <div class="final-content">
+        <p class="eyebrow">SCENE 05 · THE FINAL STAR</p>
+        <div class="final-card" id="finalCard">
+          <div class="final-card-top">✦ &nbsp; A WISH UNDER THE SAME SKY &nbsp; ✦</div>
+          <h2 id="finalHeading">The Final Star</h2>
+          <div class="story-divider"><span>♡</span></div>
+          <p class="final-message" id="finalMessage">เขียนข้อความของฉันตรงนี้</p>
+          <p class="final-question" id="finalQuestion">Would you like to continue this journey with me?</p>
+          <div class="final-actions">
+            <button class="button button-gold choice-continue" id="continueButton" type="button">ไปต่อ <b>✦</b></button>
+            <button class="button button-quiet choice-pause" id="pauseButton" type="button">ขออยู่ตรงนี้ก่อน</button>
+          </div>
+          <p class="no-pressure">TAKE YOUR TIME · THERE IS NO WRONG ANSWER</p>
+        </div>
+        <button class="back-to-road" id="finalBackButton" type="button">← BACK TO THE ROAD</button>
+      </div>
+    </section>
+
+    <!-- ENDING A -->
+    <section class="scene scene-ending ending-continue" id="continueEnding" aria-label="A little more story">
+      <div class="ending-hearts" aria-hidden="true"><span>♡</span><span>✦</span><span>♡</span><span>✧</span><span>♡</span></div>
+      <div class="bear-mascot" aria-label="A little bear holding a heart">
+        <svg viewBox="0 0 280 300" role="img" aria-hidden="true">
+          <defs><radialGradient id="bearFur" cx="35%" cy="25%"><stop offset="0" stop-color="#e6c5a5"/><stop offset="1" stop-color="#ae8069"/></radialGradient><linearGradient id="heartFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb2d0"/><stop offset="1" stop-color="#d977a8"/></linearGradient></defs>
+          <ellipse cx="140" cy="273" rx="78" ry="13" fill="#090b20" opacity=".35"/>
+          <path d="M76 88 C50 54 37 27 58 18 C83 8 108 47 112 71Z" fill="url(#bearFur)" stroke="#6d4a43" stroke-width="5"/><path d="M204 88 C230 54 243 27 222 18 C197 8 172 47 168 71Z" fill="url(#bearFur)" stroke="#6d4a43" stroke-width="5"/>
+          <ellipse cx="140" cy="190" rx="80" ry="91" fill="url(#bearFur)" stroke="#6d4a43" stroke-width="5"/>
+          <ellipse cx="140" cy="103" rx="87" ry="78" fill="url(#bearFur)" stroke="#6d4a43" stroke-width="5"/>
+          <ellipse cx="109" cy="110" rx="8" ry="11" fill="#33262a"/><ellipse cx="171" cy="110" rx="8" ry="11" fill="#33262a"/>
+          <ellipse cx="140" cy="139" rx="24" ry="17" fill="#f0d9c8"/><path d="M132 132 Q140 123 148 132 Q147 143 140 143 Q133 143 132 132" fill="#50363a"/><path d="M140 143 Q133 153 125 149 M140 143 Q147 153 155 149" fill="none" stroke="#50363a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M86 181 Q53 192 76 229 Q94 248 120 213" fill="url(#bearFur)" stroke="#6d4a43" stroke-width="5" stroke-linecap="round"/><path d="M194 181 Q227 192 204 229 Q186 248 160 213" fill="url(#bearFur)" stroke="#6d4a43" stroke-width="5" stroke-linecap="round"/>
+          <path d="M140 207 C120 185 94 201 104 224 C112 241 140 256 140 256 C140 256 168 241 176 224 C186 201 160 185 140 207Z" fill="url(#heartFill)" stroke="#9e5577" stroke-width="4"/>
+          <path d="M119 211 Q126 204 133 213" fill="none" stroke="#ffe5ef" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span class="bear-sparkle bear-sparkle-a">✦</span><span class="bear-sparkle bear-sparkle-b">♡</span>
+      </div>
+      <p class="eyebrow">A NEW LITTLE CHAPTER</p>
+      <h2 id="acceptedMessage">A little story can become the beginning of something lovely.</h2>
+      <p class="ending-small">ONE STAR AT A TIME · ONE MOMENT AT A TIME</p>
+      <button class="button button-ghost restart-button" type="button">↺ &nbsp; READ THE STORY AGAIN</button>
+    </section>
+
+    <!-- ENDING B -->
+    <section class="scene scene-ending ending-pause" id="pauseEnding" aria-label="A quiet ending">
+      <div class="pause-moon" aria-hidden="true"></div>
+      <div class="pause-stars" aria-hidden="true">✦　　✧　　 ✦</div>
+      <div class="pause-message-wrap">
+        <p class="eyebrow">UNDER THE SAME QUIET SKY</p>
+        <div class="pause-message" id="waitingMessage">โอเครเราเข้าใจ เราอาจจะรีบเดินไปหน่อยแต่ก็ขอบคุณสำหรับทุกสิ่งที่ผ่านมานะ เรายังพร้อมที่ไปต่อกับน้ำผึ้งอยู่เสมอน้าาา</div>
+        <span class="pause-signature">✦</span>
+      </div>
+      <button class="button button-ghost restart-button" type="button">↺ &nbsp; READ THE STORY AGAIN</button>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="story-config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
