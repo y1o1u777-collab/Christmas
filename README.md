@@ -1,13 +1,13 @@
 # The Story of the Christmas Tree in My Life
 
 A complete static, mobile-first interactive Christmas story for GitHub Pages.
-It uses the four supplied dog illustrations (green-screen removed and saved as transparent PNGs), original CSS 3D-style Christmas scenery, a canvas star field, GSAP scene transitions, and two gentle endings.
+It uses the four supplied dog illustrations (green-screen removed and saved as transparent PNGs), CSS 3D-style Christmas scenery, a canvas star field and custom luminous particle-tree overlay, GSAP scene transitions, and two gentle endings.
 
 ## Files
 
 - `index.html` — all scenes and accessible controls
 - `style.css` — complete visual design and responsive layouts
-- `main.js` — star field, scene navigation, transitions, and interactions
+- `main.js` — star field, particle tree, scene navigation, transitions, and interactions
 - `story-config.js` — all story text that you can edit
 - `assets/dogs/dog-1.png` through `dog-4.png` — transparent dog illustrations
 
